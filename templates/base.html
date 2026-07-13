@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}HZLabs — Internal Tools, Externalized{% endblock %}</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAABJSURBVHgB7dSxDYAgEEVRY2MEFi5i5f7rWcABhMRY+JqX/JMCAD/2To4dNiICRET0ryIi+o+I6Fu6OgeI0t2biOheRETfIiICAH/lAjyhIJy1U3GnAAAAAElFTkSuQmCC">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="demo-banner">
+    ⚡ HZLabs Showroom — Datos de demostración. ¿Quieres tu plataforma personalizada?
+    <a href="mailto:henry@henryzarak.com" style="color:var(--red);text-decoration:underline;margin-left:0.5rem;">Contáctame</a>
+  </div>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">HZ<span>Labs</span></a>
+      <ul class="nav-links">
+        <li><a href="/">Showcase</a></li>
+        <li><a href="/brands">Brands</a></li>
+        <li><a href="/polymarket">Polymarket</a></li>
+        <li><a href="/status">Status</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  {% block content %}{% endblock %}
+
+  <footer class="footer">
+    <ul class="footer-links">
+      <li><a href="/">Showcase</a></li>
+      <li><a href="https://henryzarak.com">henryzarak.com</a></li>
+      <li><a href="https://ondeska.com">Ondeska Holdings</a></li>
+    </ul>
+    <p>&copy; {{ now.year if now else "2026" }} HZLabs. Built by <a href="https://henryzarak.com" style="color:var(--black);text-decoration:underline;">Henry Zarak</a>.</p>
+  </footer>
+</body>
+</html>

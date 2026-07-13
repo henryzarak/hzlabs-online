@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Polymarket Intelligence — HZLabs Showroom{% endblock %}
+{% block content %}
+
+<div class="container" style="padding-top:6rem;">
+  <div class="dashboard-header">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;">
+      <span style="font-size:1.5rem;">🎲</span>
+      <h1 style="margin:0;">Polymarket Intelligence</h1>
+    </div>
+    <p>Live prediction market data, trending markets, volume analytics, and position tracking.</p>
+    <div style="display:flex;gap:1rem;margin-top:1rem;">
+      <span class="text-xs text-gray">Tech: FastAPI + Polymarket API</span>
+      <span class="text-xs text-red">🔴 LIVE DATA</span>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Total Volume</div>
+      <div class="kpi-value">${{ "{:,.0f}".format(data.total_volume) }}</div>
+      <div class="kpi-change up">+3.2% today</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Active Markets</div>
+      <div class="kpi-value">{{ data.active_markets }}</div>
+      <div class="kpi-change up">+2 new today</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Total Traders</div>
+      <div class="kpi-value">{{ "{:,.0f}".format(data.total_traders) }}</div>
+      <div class="kpi-change up">+5.7%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Top Category</div>
+      <div class="kpi-value">{{ data.top_category }}</div>
+      <div class="kpi-change up">by volume</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Market</th>
+          <th>Category</th>
+          <th>Volume</th>
+          <th>Price</th>
+          <th>24h Change</th>
+          <th>Liquidity</th>
+          <th>Traders</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for market in data.markets %}
+        <tr>
+          <td style="font-weight:600;max-width:300px;white-space:normal;">{{ market.title }}</td>
+          <td><span class="text-xs text-gray">{{ market.category }}</span></td>
+          <td>${{ "{:,.0f}".format(market.volume) }}</td>
+          <td>{{ "%.2f"|format(market.price) }}¢</td>
+          <td>
+            <span class="{% if market.change_24h >= 0 %}text-red{% else %}text-gray{% endif %}">
+              {{ "+" if market.change_24h >= 0 }}{{ "%.2f"|format(market.change_24h) }}%
+            </span>
+          </td>
+          <td>${{ "{:,.0f}".format(market.liquidity) }}</td>
+          <td>{{ "{:,.0f}".format(market.traders) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

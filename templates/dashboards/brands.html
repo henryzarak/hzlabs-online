@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}Brand Dashboards — HZLabs Showroom{% endblock %}
+{% block content %}
+
+<div class="container" style="padding-top:6rem;">
+  <div class="dashboard-header">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;">
+      <span style="font-size:1.5rem;">📊</span>
+      <h1 style="margin:0;">Brand Dashboards</h1>
+    </div>
+    <p>Real-time analytics across 8+ brands — traffic, revenue, content performance, and growth metrics.</p>
+    <div style="display:flex;gap:1rem;margin-top:1rem;">
+      <span class="text-xs text-gray">Tech: FastAPI + SQLite</span>
+      <span class="text-xs text-red">🔴 LIVE DATA</span>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi">
+      <div class="kpi-label">Total Brands</div>
+      <div class="kpi-value">{{ data.total_brands }}</div>
+      <div class="kpi-change up">active</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Total Revenue</div>
+      <div class="kpi-value">${{ "{:,.0f}".format(data.total_revenue) }}</div>
+      <div class="kpi-change up">+12.4% vs last month</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Total Views</div>
+      <div class="kpi-value">{{ "{:,.0f}".format(data.total_views) }}</div>
+      <div class="kpi-change up">+8.3%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Total Leads</div>
+      <div class="kpi-value">{{ "{:,.0f}".format(data.total_leads) }}</div>
+      <div class="kpi-change up">+15.7%</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Avg Growth</div>
+      <div class="kpi-value">{{ data.avg_growth }}%</div>
+      <div class="kpi-change up">per brand</div>
+    </div>
+  </div>
+
+  <div class="table-wrap" style="margin-bottom:3rem;">
+    <table>
+      <thead>
+        <tr>
+          <th>Brand</th>
+          <th>Revenue</th>
+          <th>Views</th>
+          <th>Leads</th>
+          <th>Growth</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for brand in data.brands %}
+        <tr>
+          <td style="font-weight:600;">{{ brand.name }}</td>
+          <td>${{ "{:,.2f}".format(brand.revenue) }}</td>
+          <td>{{ "{:,.0f}".format(brand.views) }}</td>
+          <td>{{ brand.leads }}</td>
+          <td>
+            <span class="{% if brand.growth >= 0 %}text-red{% else %}text-gray{% endif %}">
+              {{ "+" if brand.growth >= 0 }}{{ brand.growth }}%
+            </span>
+          </td>
+          <td>
+            <span style="
+              display:inline-block;padding:2px 8px;font-size:0.75rem;
+              font-family:var(--font-mono);text-transform:uppercase;
+              {% if brand.status == 'growing' %}background:var(--black);color:var(--white);
+              {% elif brand.status == 'scaling' %}color:var(--red);border:1px solid var(--red);
+              {% else %}border:1px solid var(--gray-300);
+              {% endif %}
+            ">{{ brand.status }}</span>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-bottom:1rem;">Recent Activity</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Brand</th>
+          <th>Event</th>
+          <th>Impact</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in data.recent_activity %}
+        <tr>
+          <td class="text-sm text-gray">{{ item.date }}</td>
+          <td style="font-weight:600;">{{ item.brand }}</td>
+          <td>{{ item.event }}</td>
+          <td>
+            <span style="
+              display:inline-block;padding:2px 8px;font-size:0.75rem;
+              font-family:var(--font-mono);text-transform:uppercase;
+              {% if item.impact == 'high' %}color:var(--red);border:1px solid var(--red);
+              {% elif item.impact == 'medium' %}border:1px solid var(--gray-300);
+              {% else %}color:var(--gray-400);
+              {% endif %}
+            ">{{ item.impact }}</span>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

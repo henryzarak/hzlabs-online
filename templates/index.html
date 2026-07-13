@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}HZLabs — Internal Tools, Externalized{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="container">
+    <p class="hero-subtitle">HZLabs Showroom</p>
+    <h1>Internal tools,<br>externalized.</h1>
+    <p>20+ live platforms — radars, dashboards, scrapers, and automation tools built for real businesses. Every demo runs on real code. Yours could too.</p>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="#showcase" class="btn btn-primary">Explore demos →</a>
+      <a href="mailto:henry@henryzarak.com" class="btn">Get your custom platform</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="showcase">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem;">
+      <div>
+        <p class="hero-subtitle">The Lab</p>
+        <h2>All platforms</h2>
+      </div>
+      <p class="text-sm text-gray">{{ demos|length }} live demos</p>
+    </div>
+
+    <div class="grid">
+      {% for demo in demos %}
+      <div class="card">
+        <span class="card-badge {% if demo.live %}live{% endif %}">{{ "LIVE" if demo.live else "DEMO" }}</span>
+        <div class="card-icon">{{ demo.icon }}</div>
+        <h3>{{ demo.name }}</h3>
+        <p>{{ demo.description }}</p>
+        <div class="card-footer">
+          <a href="{{ demo.path }}" class="card-link">{{ demo.full_url }}</a>
+          <span class="text-xs text-gray">{{ demo.tech }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--gray-100);">
+  <div class="container">
+    <div style="text-align:center;max-width:700px;margin:0 auto;">
+      <p class="hero-subtitle" style="text-align:center;">Why HZLabs</p>
+      <h2 style="margin-bottom:1.5rem;">Built for businesses that need more than off-the-shelf</h2>
+      <p style="color:var(--gray-500);margin-bottom:3rem;">Every platform you see here was built from scratch for real use cases. No templates. No bloat. Just focused tools that do one thing exceptionally well.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2rem;">
+      <div>
+        <h3 style="font-family:var(--font-mono);font-size:0.875rem;margin-bottom:0.75rem;letter-spacing:0.05em;">01</h3>
+        <h3 style="margin-bottom:0.5rem;">Custom-built</h3>
+        <p class="text-sm text-gray">Every dashboard is tailored to your workflow, data, and goals.</p>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-mono);font-size:0.875rem;margin-bottom:0.75rem;letter-spacing:0.05em;">02</h3>
+        <h3 style="margin-bottom:0.5rem;">Data-driven</h3>
+        <p class="text-sm text-gray">Real-time metrics, live scrapers, and automated intelligence.</p>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-mono);font-size:0.875rem;margin-bottom:0.75rem;letter-spacing:0.05em;">03</h3>
+        <h3 style="margin-bottom:0.5rem;">Production-ready</h3>
+        <p class="text-sm text-gray">Same stack that powers 8+ brands and counting.</p>
+      </div>
+      <div>
+        <h3 style="font-family:var(--font-mono);font-size:0.875rem;margin-bottom:0.75rem;letter-spacing:0.05em;">04</h3>
+        <h3 style="margin-bottom:0.5rem;">B&W aesthetic</h3>
+        <p class="text-sm text-gray">Clean, brutalist design. No fluff. Just signal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div style="text-align:center;max-width:600px;margin:0 auto;">
+      <p class="hero-subtitle" style="text-align:center;">Ready?</p>
+      <h2 style="margin-bottom:1rem;">Want your own platform?</h2>
+      <p style="color:var(--gray-500);margin-bottom:2rem;">Every demo you see can be yours — customized, deployed, and maintained. One conversation is all it takes.</p>
+      <a href="mailto:henry@henryzarak.com" class="btn btn-red">henry@henryzarak.com</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

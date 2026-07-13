@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}{{ demo.name }} — HZLabs Showroom{% endblock %}
+{% block content %}
+
+<div class="container" style="padding-top:6rem;">
+  <div class="dashboard-header">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;">
+      <span style="font-size:1.5rem;">{{ demo.icon }}</span>
+      <h1 style="margin:0;">{{ demo.name }}</h1>
+    </div>
+    <p>{{ demo.description }}</p>
+    <div style="display:flex;gap:1rem;margin-top:1rem;">
+      <span class="text-xs text-gray">Tech: {{ demo.tech }}</span>
+      <span class="text-xs {% if demo.live %}text-red{% else %}text-gray{% endif %}">
+        {{ "🔴 LIVE DATA" if demo.live else "⚪ Demo Data" }}
+      </span>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    {% for kpi in data.kpis %}
+    <div class="kpi">
+      <div class="kpi-label">{{ kpi.label }}</div>
+      <div class="kpi-value">{{ kpi.value }}</div>
+      <div class="kpi-change up">{{ kpi.change }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Status</th>
+          <th>Value</th>
+          <th>Date</th>
+          <th>Owner</th>
+          <th>Priority</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in data.items %}
+        <tr>
+          <td style="font-weight:600;">{{ item.name }}</td>
+          <td>
+            <span style="
+              display:inline-block;padding:2px 8px;font-size:0.75rem;
+              font-family:var(--font-mono);text-transform:uppercase;
+              {% if item.status == 'active' %}background:var(--gray-100);border:1px solid var(--gray-300);
+              {% elif item.status == 'completed' %}background:var(--black);color:var(--white);
+              {% elif item.status == 'paused' %}border:1px solid var(--gray-300);color:var(--gray-400);
+              {% else %}border:1px solid var(--gray-200);
+              {% endif %}
+            ">{{ item.status }}</span>
+          </td>
+          <td>${{ "%.2f"|format(item.value) }}</td>
+          <td class="text-sm text-gray">{{ item.date }}</td>
+          <td class="text-sm">{{ item.owner }}</td>
+          <td>
+            <span style="
+              display:inline-block;padding:2px 8px;font-size:0.75rem;
+              font-family:var(--font-mono);text-transform:uppercase;
+              {% if item.priority == 'high' %}color:var(--red);border:1px solid var(--red);
+              {% elif item.priority == 'medium' %}border:1px solid var(--gray-300);
+              {% else %}color:var(--gray-400);
+              {% endif %}
+            ">{{ item.priority }}</span>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
