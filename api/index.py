@@ -27,7 +27,7 @@ app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="stat
 
 # Templates
 templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
-templates.env.globals["now"] = datetime.now
+templates.env.globals["year"] = datetime.now().year
 
 fake = Faker()
 
@@ -231,21 +231,21 @@ DEMOS = [
 @app.get("/", response_class=HTMLResponse)
 async def landing(request: Request):
     return templates.TemplateResponse(
-        "index.html", {"request": request, "demos": DEMOS}
+        request, "index.html", {"demos": DEMOS}
     )
 
 @app.get("/brands", response_class=HTMLResponse)
 async def brands_dashboard(request: Request):
     data = generate_brands_data()
     return templates.TemplateResponse(
-        "dashboards/brands.html", {"request": request, "data": data, "demos": DEMOS}
+        request, "dashboards/brands.html", {"data": data, "demos": DEMOS}
     )
 
 @app.get("/polymarket", response_class=HTMLResponse)
 async def polymarket_dashboard(request: Request):
     data = generate_polymarket_data()
     return templates.TemplateResponse(
-        "dashboards/polymarket.html", {"request": request, "data": data, "demos": DEMOS}
+        request, "dashboards/polymarket.html", {"data": data, "demos": DEMOS}
     )
 
 
@@ -258,7 +258,7 @@ async def generic_dashboard(request: Request, demo_key: str, template: str = "da
         return HTMLResponse("Not found", status_code=404)
     data = generate_generic_data(demo["name"])
     return templates.TemplateResponse(
-        template, {"request": request, "demo": demo, "data": data, "demos": DEMOS}
+        request, template, {"demo": demo, "data": data, "demos": DEMOS}
     )
 
 
@@ -382,7 +382,7 @@ def generate_generic_data(demo_name: str):
 
     return {
         "kpis": kpis,
-        "items": items,
+        "records": items,
         "total_items": len(items),
         "demo_name": demo_name,
     }
